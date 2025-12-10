@@ -4,10 +4,7 @@ import { Article, ArticleContent, Category, WordDefinition } from "../types";
 // Initialize Gemini Client
 // const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
-// 找到这行：
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY }); 
-
-// 替换为：
+//替换代码
 const ai = new GoogleGenAI({ 
     apiKey: 'FAKE_KEY', // 绕过浏览器密钥检查
     // 强制请求走 Pages Worker 代理
