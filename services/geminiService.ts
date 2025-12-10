@@ -2,7 +2,17 @@ import { GoogleGenAI, Type, Schema, Modality } from "@google/genai";
 import { Article, ArticleContent, Category, WordDefinition } from "../types";
 
 // Initialize Gemini Client
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+
+// 找到这行：
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY }); 
+
+// 替换为：
+const ai = new GoogleGenAI({ 
+    apiKey: 'FAKE_KEY', // 绕过浏览器密钥检查
+    // 强制请求走 Pages Worker 代理
+    baseUrl: window.location.origin + '/api/gemini' 
+});
 
 const MODEL_NAME = "gemini-2.5-flash";
 const TTS_MODEL_NAME = "gemini-2.5-flash-preview-tts";
